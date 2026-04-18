@@ -12,7 +12,7 @@
 (add-to-list 'default-frame-alist '(fullscreen . maximized))
 
 (after! doom-modeline
-  (setq doom-modeline-height 40)
+  (setq doom-modeline-height 80)
 
   (doom-modeline-def-modeline 'main
     '(workspace-name window-number bar modals matches buffer-info-simple buffer-position selection-info)
@@ -51,7 +51,7 @@
   (dashboard-setup-startup-hook))
 
 (setq doom-theme 'doom-solarized-dark
-      doom-font (font-spec :family "Consolas ligaturized v3" :size 17 :weight 'normal))
+      doom-font (font-spec :family "Consolas ligaturized v3" :size 34 :weight 'normal))
 
 (let ((match-face '(:background "Springgreen2" :foreground "DimGray"))
       (keyword-blue-color "#5ac8f5"))
