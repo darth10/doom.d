@@ -1,6 +1,6 @@
 ;;; packages.el -*- no-byte-compile: t; -*-
 
-(package! ai-code :pin "024722baaf7249b666cf255ed11b2cf4f4235a04")
+(package! ai-code :pin "8313433e4552ebf41a3f804cb015436873d87de8")
 (package! ascii-art-to-unicode)
 (package! chess)
 (package! cider-eval-sexp-fu)
