@@ -2,6 +2,7 @@
 
 ;;;###autoload
 (defun +gptel-anthropic-key ()
+  "Return the Anthropic API key from `auth-sources', prompting to create it."
   (require 'auth-source)
   (let* ((claude-host "platform.claude.com")
          (auth-sources '("~/.authinfo.gpg"))

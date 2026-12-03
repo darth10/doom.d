@@ -19,7 +19,7 @@ For information about GNU Emacs and the GNU system, type C-h C-a.")
   '(("$colour1" . font-lock-keyword-face)
     ("$colour2" . default))
   "Colour substitutions for `+ui-banner-svg-template'.
-Each entry is (PLACEHOLDER . FACE). For `default', the face background is
+Each entry is (PLACEHOLDER . FACE).  For `default', the face background is
 used; for all others, the face foreground.")
 
 (defvar +ui-dashboard-banner-file
@@ -34,6 +34,7 @@ Terminal frames can report names like \"unspecified-fg\" that aren't valid in SV
         (t fallback)))
 
 (defun +ui--dashboard-banner-svg ()
+  "Return the banner SVG template with height and theme colours filled in."
   (with-temp-buffer
     (insert-file-contents +ui-banner-svg-template)
     (goto-char (point-min))
@@ -62,6 +63,7 @@ inserted and `dashboard-insert-banner' picks one per frame at redisplay time."
 
 ;;;###autoload
 (defun +ui-dashboard-refresh-on-theme-h (&rest _)
+  "Redraw the dashboard, if it exists, so the banner picks up the new theme."
   (when (and (display-graphic-p)
              (get-buffer dashboard-buffer-name))
     (save-window-excursion

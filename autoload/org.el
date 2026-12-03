@@ -26,17 +26,17 @@
     ;; and `org-gcal-client-secret'.
     (if-let* ((client-id (plist-get auth-plist :id)))
         (setq org-gcal-client-id client-id)
-      (error "Malformed Google API client ID."))
+      (error "Malformed Google API client ID"))
     (if-let* ((client-gmail (plist-get auth-plist :gmail)))
         (setq org-gcal-file-alist
               (list (cons client-gmail
                           (expand-file-name +org-gcal-org-file-name org-roam-directory)))
               +org-gcal-calendar-id client-gmail)
-      (error "Malformed Google Mail address."))
+      (error "Malformed Google Mail address"))
     (if-let* ((client-secret (plist-get auth-plist :secret))
               ((functionp client-secret)))
         (setq org-gcal-client-secret (funcall client-secret))
-      (error "Malformed Google API client secret."))
+      (error "Malformed Google API client secret"))
     ;; Save to `auth-sources'. This is required on creating token.
     (when-let* ((save-function (plist-get auth-plist :save-function))
                 ((functionp save-function)))
@@ -66,6 +66,7 @@
 
 ;;;###autoload
 (defun +org/insert-parens-and-add ()
+  "Wrap the word at point in a `(+ WORD )' form and leave point inside it."
   (interactive)
   (when (not (eq 'insert evil-state))
     (evil-insert 0))
@@ -79,9 +80,11 @@
 
 ;;;###autoload
 (defun +org-disable-visual-line-mode-h ()
+  "Turn off `visual-line-mode' in the current buffer."
   (visual-line-mode -1))
 
 (defun +org--credit-card-table ()
+  "Return the table at point, or else the first one in the buffer, as Lisp."
   (save-excursion
     (unless (org-at-table-p)
       (goto-char (point-min))
@@ -101,6 +104,7 @@
     (nreverse acc)))
 
 (defun +org--credit-card-matching-entries (regexp month)
+  "Return the credit card table rows for MONTH whose fifth column matches REGEXP."
   (let ((case-fold-search nil))
     (seq-keep (lambda (entry)
                 (and (equal (car entry) month)

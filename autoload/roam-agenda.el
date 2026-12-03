@@ -1,6 +1,7 @@
 ;;; autoload/roam-agenda.el -*- lexical-binding: t; -*-
 
 (defun +roam-agenda--buffer-p ()
+  "Non-nil if the current buffer visits an Org file in `org-roam-directory'."
   (and buffer-file-name
        (derived-mode-p 'org-mode)
        (file-in-directory-p buffer-file-name org-roam-directory)))
@@ -22,6 +23,7 @@ SCHEDULED and DEADLINE) in its own section."
                                               t)))))))))
 
 (defun +roam-agenda--filetags ()
+  "Return the current buffer's FILETAGS as a list of strings."
   (split-string (or (cadr (assoc "FILETAGS" (org-collect-keywords '("FILETAGS")))) "")
                 ":" t))
 
@@ -50,18 +52,20 @@ SCHEDULED and DEADLINE) in its own section."
 
 ;;;###autoload
 (defun +roam-agenda--capture-files ()
+  "Return the existing capture files that the agenda should always include."
   ;; Doom's capture target for `SPC X t'
   (seq-filter #'file-exists-p
               (list (expand-file-name +org-capture-todo-file org-directory))))
 
 ;;;###autoload
 (defun +roam-agenda-files-update-a (&rest _)
+  "Set `org-agenda-files' to the roam files tagged `agenda' and the capture files."
   (setq org-agenda-files
         (append (+roam-agenda-files) (+roam-agenda--capture-files))))
 
 ;;;###autoload
 (defun +roam-agenda-all-files-a (fn &rest args)
-  "Call FN with `org-agenda-files' bound to every file in `org-roam-directory'.
+  "Call FN with ARGS, binding `org-agenda-files' to all of `org-roam-directory'.
 For tag and text searches, which should not be limited to `agenda' files."
   (require 'org-roam)
   (let ((org-agenda-files (append (org-roam-list-files) (+roam-agenda--capture-files))))

@@ -19,6 +19,7 @@
     map))
 
 (defun +editor--move-text (arg)
+  "Move the active region, or else the current line, by ARG lines."
    (cond
     ((and mark-active transient-mark-mode)
      (if (> (point) (mark))
@@ -41,15 +42,13 @@
 
 ;;;###autoload
 (defun +editor/move-text-down (arg)
-  "Move region (transient-mark-mode active) or current line
-  ARG lines down."
+  "Move the active region, or else the current line, ARG lines down."
   (interactive "*p")
   (+editor--move-text arg))
 
 ;;;###autoload
 (defun +editor/move-text-up (arg)
-  "Move region (transient-mark-mode active) or current line
-  ARG lines up."
+  "Move the active region, or else the current line, ARG lines up."
   (interactive "*p")
   (+editor--move-text (- arg)))
 
